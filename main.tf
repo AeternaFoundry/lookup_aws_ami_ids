@@ -15,5 +15,12 @@ data "aws_ami_ids" "ami_ids_lookup" {
       values = filter.value.values
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      read = timeouts.value.read
+    }
+  }
 }
 
